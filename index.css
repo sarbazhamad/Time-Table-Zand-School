@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+  --color-navy-950: #0f1d45;
+  --color-navy-900: #1e3a8a;
+  --color-navy-800: #1e40af;
+  --color-navy-700: #1d4ed8;
+  --color-gold-600: #d97706;
+  --color-gold-500: #f59e0b;
+  --color-gold-100: #fef3c7;
+}
+
+@layer base {
+  html {
+    font-family: "Vazirmatn", "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+    direction: rtl;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-feature-settings: "ss01" 0;
+  }
+
+  button,
+  a,
+  select,
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars for panoramic timetables */
+.timetable-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.timetable-scroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.timetable-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+.timetable-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Enterprise Print Engine Styles */
+@media print {
+  @page {
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-page-break {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-landscape {
+    width: 100%;
+  }
+}
